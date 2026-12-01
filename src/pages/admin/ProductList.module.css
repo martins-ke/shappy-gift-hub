@@ -1,0 +1,535 @@
+/* ============================================================
+   ProductList.module.css
+   th colour = var(--th-color) = #2aa1ee
+   ============================================================ */
+
+/* ---------- Page ---------- */
+.page {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-4);
+  color: var(--text-main);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.header h1 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--font-size-display-sm);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--th-color);
+}
+
+.header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-body);
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: var(--space-2) var(--space-3-5);
+  border-radius: var(--radius-control);
+  background: var(--primary);
+  color: var(--text-on-primary);
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+.addButton:hover {
+  background: var(--primary-hover);
+}
+
+.addButton span {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-3);
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: min(100%, 14rem);
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  transition: border-color 0.15s ease;
+}
+
+.searchBox:focus-within {
+  border-color: var(--border-strong);
+}
+
+.searchBox svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2-5) 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: var(--font-size-body);
+}
+
+.searchBox input::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* ---------- Select wrapper ---------- */
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.selectWrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-width: 8.5rem;
+  padding: 0.45rem 1.75rem 0.45rem 0.75rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.selectWrap select:hover {
+  border-color: var(--border-strong);
+}
+
+.selectWrap select:focus {
+  border-color: var(--border-strong);
+  outline: none;
+}
+
+.selectWrap::after {
+  content: "";
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid var(--text-muted);
+  border-bottom: 1.5px solid var(--text-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* ---------- Count chip ---------- */
+.countChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Section card ---------- */
+.sectionCard {
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Table wrap ---------- */
+.tableWrap {
+  width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---------- Table ---------- */
+.table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+/* ---------- Table head ---------- */
+.table thead {
+  background: var(--bg-subtle);
+}
+
+.table th {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--th-color);
+  font-size: var(--font-size-small);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- Table body ---------- */
+.table td {
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.table tbody tr {
+  transition: background 0.12s ease;
+}
+
+.table tbody tr:hover {
+  background: var(--bg-card-hover);
+}
+
+/* ---------- Product name ---------- */
+.productName {
+  display: block;
+  max-width: 14rem;
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Money ---------- */
+.moneyValue {
+  color: var(--money-val);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- Stock ---------- */
+.stock,
+.lowStock,
+.outOfStock {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.stock {
+  color: var(--success-text);
+}
+
+.lowStock {
+  color: var(--warning-text);
+}
+
+.outOfStock {
+  color: var(--danger-text);
+}
+
+/* ---------- Status pill ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pillActive {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.pillArchived {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+/* ---------- Row actions ---------- */
+.actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.viewRowBtn,
+.dangerRowBtn,
+.successRowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.viewRowBtn {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.viewRowBtn:hover {
+  background: var(--primary-light);
+}
+
+.dangerRowBtn {
+  color: var(--danger-text);
+  border-color: var(--danger-border);
+}
+
+.dangerRowBtn:hover:not(:disabled) {
+  background: var(--danger-bg);
+}
+
+.successRowBtn {
+  color: var(--success-text);
+  border-color: var(--success-border);
+}
+
+.successRowBtn:hover:not(:disabled) {
+  background: var(--success-bg);
+}
+
+.viewRowBtn:disabled,
+.dangerRowBtn:disabled,
+.successRowBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.pagination span {
+  font-variant-numeric: tabular-nums;
+}
+
+.pagination div {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.pagination button,
+.emptyState button {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font: inherit;
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pagination button:hover:not(:disabled),
+.emptyState button:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Loading / empty / error ---------- */
+.loading,
+.emptyState {
+  padding: var(--space-10) var(--space-4);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.emptyState h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--text-main);
+  font-size: var(--font-size-heading-sm);
+  font-weight: 800;
+}
+
+.emptyState p {
+  margin: 0 0 var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.errorMessage {
+  margin-bottom: var(--space-3);
+  padding: var(--space-2-5) var(--space-3-5);
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-md);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  font-size: var(--font-size-small);
+  font-weight: 600;
+}
+
+/* ============================================================
+   MOBILE — search full-width, then count (left) + select (right)
+   ============================================================ */
+
+@media (max-width: 40rem) {
+  .page {
+    padding: var(--space-3);
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2-5);
+  }
+
+  .header h1 {
+    font-size: var(--font-size-heading);
+  }
+
+  .header .addButton {
+    width: 100%;
+  }
+
+  .toolbar {
+    gap: var(--space-2);
+  }
+
+  /* Row 1: search takes the full row */
+  .searchBox {
+    flex: 1 1 100%;
+    min-width: 0;
+    order: 1;
+  }
+
+  /* Row 2, left: compact count */
+  .countChip {
+    order: 2;
+    flex: 0 0 auto;
+    padding: 0.25rem 0.5rem;
+    font-size: var(--font-size-micro);
+  }
+
+  /* Row 2, right: select fills remaining space */
+  .selectWrap {
+    order: 3;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .selectWrap select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .table {
+    min-width: 34rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .productName {
+    max-width: 9rem;
+    font-size: var(--font-size-md);
+  }
+
+  .pill {
+    padding: 0.2rem 0.5rem;
+  }
+
+  .viewRowBtn,
+  .dangerRowBtn,
+  .successRowBtn {
+    padding: 0.25rem 0.5rem;
+    font-size: var(--font-size-md);
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .pagination div {
+    width: 100%;
+  }
+
+  .pagination button {
+    flex: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr,
+  .addButton,
+  .viewRowBtn,
+  .dangerRowBtn,
+  .successRowBtn,
+  .pagination button,
+  .emptyState button,
+  .searchBox {
+    transition: none;
+  }
+}

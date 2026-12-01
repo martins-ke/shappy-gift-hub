@@ -1,0 +1,717 @@
+
+/* ==================================================
+   DASHBOARD PAGE
+================================================== */
+
+.dashboard {
+  width: 100%;
+  min-width: 0;
+  padding: 0.25rem 0 2rem;
+  color: var(--text-main);
+}
+
+/* ==================================================
+   PAGE HEADER
+================================================== */
+
+.pageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.4;
+}
+
+.pageHeader p {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.refreshButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex-shrink: 0;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+  color: var(--primary);
+}
+
+.refreshButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.refreshButton span {
+  line-height: 1;
+}
+
+.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+/* ==================================================
+   SUMMARY CARDS
+================================================== */
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.summaryCard {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1.2rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl-plus);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.summaryCard:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cardTitle {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.cardIcon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.purple {
+  background: rgba(99, 102, 241, 0.1);
+  color: #6366f1;
+}
+
+.orange {
+  background: rgba(255, 106, 0, 0.1);
+  color: var(--accent-orange);
+}
+
+.green {
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--brand-green);
+}
+
+.blue {
+  background: rgba(42, 161, 238, 0.1);
+  color: var(--primary);
+}
+
+.cardValueArea {
+  display: flex;
+  min-height: 2.3rem;
+  align-items: center;
+}
+
+.cardValue {
+  display: block;
+  color: var(--text-main);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.moneyValue {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+}
+
+.cardExtra {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+/* ==================================================
+   CARD DETAILS
+================================================== */
+
+.cancelledIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  color: var(--danger-text);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.cancelledDot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--danger);
+}
+
+.cardAmount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.cardAmount span {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.cardAmount strong {
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.revenueNote {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+.cardDescription {
+  margin: 0.75rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  line-height: 1.45;
+}
+
+/* ==================================================
+   SUMMARY CARD SKELETONS
+================================================== */
+
+.valueSkeleton {
+  width: 6.5rem;
+  height: 1.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.cardExtraSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.extraSkeletonLine,
+.extraSkeletonLineShort {
+  display: block;
+  height: 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.extraSkeletonLine {
+  width: 65%;
+}
+
+.extraSkeletonLineShort {
+  width: 45%;
+}
+
+/* ==================================================
+   PENDING ORDERS SECTION
+================================================== */
+
+.ordersSection {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl-plus);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sectionHeader h2 {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.sectionHeader p {
+  margin: 0.3rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.viewAllLink {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: gap 0.2s ease;
+}
+
+.viewAllLink:hover {
+  gap: 0.65rem;
+}
+
+/* ==================================================
+   ORDERS TABLE
+================================================== */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.ordersTable {
+  width: 100%;
+  min-width: 49rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.ordersTable thead {
+  background: var(--bg-subtle);
+}
+
+.ordersTable th {
+  padding: 0.85rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ordersTable td {
+  padding: 0.95rem 1rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+
+.ordersTable tbody tr {
+  transition: background 0.15s ease;
+}
+
+.ordersTable tbody tr:hover {
+  background: var(--bg-subtle);
+}
+
+.orderNumber {
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.customerName {
+  display: block;
+  max-width: 12rem;
+  overflow: hidden;
+  color: var(--text-main);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.orderDate {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.orderAmount {
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ==================================================
+   STATUS BADGES
+================================================== */
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 0.32rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.67rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+
+.info {
+  background: var(--info-bg);
+  color: var(--info-text);
+}
+
+.neutral {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.statusBadge.purple {
+  background: rgba(99, 102, 241, 0.1);
+  color: #6366f1;
+}
+
+.statusBadge.blue {
+  background: rgba(42, 161, 238, 0.1);
+  color: var(--primary);
+}
+
+/* ==================================================
+   VIEW ORDER LINK
+================================================== */
+
+.viewOrderLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.viewOrderLink:hover {
+  text-decoration: underline;
+}
+
+.viewOrderLink span {
+  font-size: 0.9rem;
+}
+
+/* ==================================================
+   EMPTY STATE
+================================================== */
+
+.emptyState {
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.85rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.emptyState strong {
+  color: var(--text-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.emptyState p {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.tableMessage {
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.tableFooter {
+  padding: 0.8rem 1.2rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* ==================================================
+   TABLE LOADING SKELETON
+================================================== */
+
+.tableSkeleton {
+  padding: 0 1.2rem;
+}
+
+.skeletonRow {
+  display: grid;
+  grid-template-columns:
+    1.1fr
+    1fr
+    1.2fr
+    1fr
+    0.8fr
+    1fr
+    0.4fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.skeletonRow:last-child {
+  border-bottom: none;
+}
+
+.skeletonRow span {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  animation: pulse 1.3s ease-in-out infinite;
+}
+
+.skeletonRow span:nth-child(2) {
+  width: 75%;
+}
+
+.skeletonRow span:nth-child(7) {
+  width: 60%;
+}
+
+/* ==================================================
+   ERROR MESSAGE
+================================================== */
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-lg);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.errorMessage strong {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.errorMessage p {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.errorMessage button {
+  flex-shrink: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--danger-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.errorMessage button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================================================
+   ANIMATIONS
+================================================== */
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 60rem) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summaryCard:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 40rem) {
+  .dashboard {
+    padding-top: 0;
+  }
+
+  .pageHeader {
+    margin-bottom: 1.1rem;
+  }
+
+  .pageHeader h1 {
+    font-size: 1.25rem;
+  }
+
+  .pageHeader p {
+    max-width: 21rem;
+    font-size: 0.75rem;
+  }
+
+  .summaryGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .summaryCard,
+  .summaryCard:last-child {
+    min-height: 0;
+    grid-column: auto;
+    padding: 1rem;
+  }
+
+  .cardValue {
+    font-size: 1.55rem;
+  }
+
+  .moneyValue {
+    font-size: 1.45rem;
+  }
+
+  .sectionHeader {
+    padding: 1rem;
+  }
+
+  .ordersTable {
+    min-width: 47rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .pageHeader {
+    align-items: flex-start;
+  }
+
+  .refreshButton {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .sectionHeader {
+    align-items: flex-start;
+  }
+
+  .viewAllLink {
+    font-size: 0.68rem;
+  }
+
+  .errorMessage {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

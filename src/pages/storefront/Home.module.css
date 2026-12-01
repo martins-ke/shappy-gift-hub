@@ -1,0 +1,1558 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Poppins:wght@400;500;600;700;800;900&display=swap");
+
+/* ============================================================
+   SHAPPY GIFT HUB - HOME / STOREFRONT
+   Hero: smooth gifting carousel + fixed brand identity
+   Catalogue: existing product browsing experience
+   ============================================================ */
+
+.homePage {
+  --page-pad: clamp(0.85rem, 2.4vw, 1.75rem);
+  --shappy-pink: #f51378;
+  --shappy-pink-light: #ff79ae;
+  --shappy-cyan: #10b8d7;
+  --shappy-orange: #ff9a20;
+  --shappy-ink: #172d50;
+
+  width: 100%;
+  min-width: 0;
+  color: var(--text-main);
+  padding-bottom: 2.5rem;
+}
+
+/* ============================================================
+   SHAPPY GIFT HUB HERO
+   ============================================================ */
+
+.brandSection {
+  --hero-card-height: 20rem;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: calc(100% - (var(--page-pad) * 2));
+  min-height: 0;
+  margin: 1.1rem var(--page-pad) 0.8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(17rem, 0.92fr);
+  align-items: center;
+  gap: clamp(0.8rem, 1.6vw, 1.35rem);
+  padding: clamp(0.7rem, 1.4vw, 1rem);
+  border: 1px solid rgba(245, 19, 120, 0.10);
+  border-radius: var(--radius-xl);
+  background-color: var(--bg-card);
+  background-image:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 106, 0, 0.10), transparent 55%),
+    radial-gradient(90% 120% at 100% 100%, rgba(255, 106, 0, 0.05), transparent 60%),
+    radial-gradient(75% 110% at 92% 5%, rgba(245, 19, 120, 0.11), transparent 62%),
+    radial-gradient(70% 110% at 7% 94%, rgba(16, 184, 215, 0.10), transparent 58%);
+  box-shadow: var(--shadow-xs);
+}
+
+.brandSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 100% 50%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 100% at 100% 50%, #000 0%, transparent 75%);
+}
+
+.ambientDecor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floatingPetal {
+  position: absolute;
+  display: block;
+  width: 1rem;
+  height: 1.65rem;
+  border-radius: 100% 0 100% 0;
+  opacity: 0.56;
+  filter: drop-shadow(0 5px 8px rgba(245, 19, 120, 0.13));
+  animation: petalFloat 10s ease-in-out infinite;
+}
+
+.petalOne {
+  top: 13%;
+  left: 40%;
+  background: linear-gradient(145deg, #ffb2d0, var(--shappy-pink));
+  transform: rotate(28deg);
+}
+
+.petalTwo {
+  top: 72%;
+  left: 49%;
+  width: 0.75rem;
+  height: 1.3rem;
+  background: linear-gradient(145deg, #a5f0f7, var(--shappy-cyan));
+  animation-delay: -2.5s;
+}
+
+.petalThree {
+  top: 19%;
+  right: 6%;
+  width: 0.8rem;
+  height: 1.35rem;
+  background: linear-gradient(145deg, #ffe0a4, var(--shappy-orange));
+  animation-delay: -4s;
+}
+
+.petalFour {
+  bottom: 12%;
+  right: 42%;
+  width: 0.9rem;
+  height: 1.5rem;
+  background: linear-gradient(145deg, #ffb2d0, var(--shappy-pink));
+  animation-delay: -6s;
+}
+
+.ambientSparkle {
+  position: absolute;
+  color: var(--shappy-orange);
+  font-size: 1.5rem;
+  opacity: 0.7;
+  animation: sparkleFloat 5s ease-in-out infinite;
+}
+
+.sparkleOne {
+  top: 8%;
+  right: 40%;
+}
+
+.sparkleTwo {
+  bottom: 13%;
+  left: 7%;
+  color: var(--shappy-cyan);
+  animation-delay: -2s;
+}
+
+@keyframes petalFloat {
+  0%, 100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+
+  25% {
+    translate: 9px -15px;
+    rotate: 18deg;
+  }
+
+  55% {
+    translate: -5px -27px;
+    rotate: -12deg;
+  }
+
+  80% {
+    translate: -12px -10px;
+    rotate: 12deg;
+  }
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    opacity: 0.35;
+    transform: translateY(0) scale(0.88) rotate(0deg);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translateY(-10px) scale(1.08) rotate(18deg);
+  }
+}
+
+/* ---------- LEFT: HERO CAROUSEL ---------- */
+
+.heroCarousel {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  height: var(--hero-card-height);
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(var(--radius-xl) - 0.2rem);
+  background: linear-gradient(135deg, #fbd5e5, #d8f7fa 58%, #ffe4c2);
+  box-shadow: 0 18px 42px -28px rgba(23, 45, 80, 0.45);
+}
+
+.heroSlide {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #26344a;
+}
+
+.heroSlideImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  will-change: transform, opacity;
+}
+
+.heroSlideShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(14, 25, 44, 0.84) 0%, rgba(14, 25, 44, 0.60) 34%, rgba(14, 25, 44, 0.12) 75%, rgba(14, 25, 44, 0.06) 100%),
+    linear-gradient(0deg, rgba(14, 25, 44, 0.35) 0%, transparent 42%);
+}
+
+.heroSlideContent {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.25rem, 3vw, 2.65rem);
+  bottom: clamp(4.2rem, 7vw, 5.8rem);
+  width: min(72%, 30rem);
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.slideEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+  color: #ffffff;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+.slideEyebrowDot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: var(--shappy-orange);
+  box-shadow: 0 0 0 4px rgba(255, 154, 32, 0.2), 0 0 16px rgba(255, 154, 32, 0.9);
+}
+
+.slideHeading {
+  margin: 0;
+  color: #ffffff;
+  font-family: "Poppins", "DM Sans", sans-serif;
+  font-size: clamp(1.9rem, 3.5vw, 3.45rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.slideHeading span {
+  display: block;
+  margin-top: 0.1em;
+  color: #ff91bd;
+  font-family: "Pacifico", "Brush Script MT", cursive;
+  font-size: clamp(2.05rem, 4vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.slideDescription {
+  max-width: 25rem;
+  margin: 0.85rem 0 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(0.76rem, 1vw, 0.9rem);
+  font-weight: 500;
+  line-height: 1.65;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+
+.slideBottomGlow {
+  position: absolute;
+  z-index: 1;
+  right: -7rem;
+  bottom: -8rem;
+  width: 22rem;
+  height: 15rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(245, 19, 120, 0.28), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.carouselFooter {
+  position: absolute;
+  z-index: 4;
+  right: 1.15rem;
+  bottom: 1rem;
+  left: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.carouselControls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  pointer-events: auto;
+}
+
+.carouselArrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.carouselArrow:hover {
+  transform: translateY(-2px);
+  border-color: #ffffff;
+  background: rgba(245, 19, 120, 0.82);
+}
+
+.carouselArrow svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.carouselDots {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  background: rgba(16, 24, 39, 0.22);
+  backdrop-filter: blur(12px);
+}
+
+.carouselDot {
+  width: 0.42rem;
+  height: 0.42rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+}
+
+.activeCarouselDot {
+  width: 1.45rem;
+  background: var(--shappy-pink-light);
+}
+
+.slideCounter {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- RIGHT: FIXED BRAND IDENTITY ---------- */
+
+.brandPanel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: var(--hero-card-height);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(245, 19, 120, 0.09);
+  border-radius: calc(var(--radius-xl) - 0.2rem);
+  background:
+    radial-gradient(ellipse at 13% 18%, rgba(245, 19, 120, 0.11), transparent 42%),
+    radial-gradient(ellipse at 91% 83%, rgba(16, 184, 215, 0.13), transparent 43%),
+    linear-gradient(145deg, #ffffff 8%, #fff9fc 57%, #f3fdff 100%);
+  box-shadow: 0 18px 42px -30px rgba(23, 45, 80, 0.28);
+  text-align: center;
+}
+
+.brandPanelGlow {
+  position: absolute;
+  top: -5rem;
+  right: -5rem;
+  width: 15rem;
+  height: 15rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 154, 32, 0.15), transparent 70%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+.brandIdentity {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.giftMarkWrap {
+  width: clamp(3rem, 4vw, 3.5rem);
+  height: clamp(3rem, 4vw, 3.5rem);
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.15rem;
+  filter: drop-shadow(0 9px 12px rgba(245, 19, 120, 0.17));
+  transform-origin: center bottom;
+}
+
+.giftMark {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.brandName {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  line-height: 2;
+}
+
+.shappyName {
+  color: var(--shappy-pink);
+  font-family: "Pacifico", "Brush Script MT", cursive;
+  font-size: clamp(2.7rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-shadow: 0 7px 17px rgba(245, 19, 120, 0.13);
+}
+
+.giftHubName {
+  margin-top: 0.12rem;
+  color: var(--shappy-cyan);
+  font-family: "Poppins", "DM Sans", sans-serif;
+  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.brandTagline {
+  margin: 0.45rem 0 0;
+  color: var(--shappy-ink);
+  font-family: "DM Sans", sans-serif;
+  font-style: italic;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.brandDescription {
+  max-width: 19rem;
+  margin: 0.3rem auto 0;
+  color: #677487;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.browseButton {
+  min-height: 2.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.7rem;
+  padding: 0.35rem 0.5rem 0.35rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(105deg, #f51378 0%, #ff4c91 58%, #ff7c9f 100%);
+  color: #ffffff;
+  box-shadow: 0 12px 25px -12px rgba(245, 19, 120, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.browseButton:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.08);
+  box-shadow: 0 17px 30px -13px rgba(245, 19, 120, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.browseButton:focus-visible {
+  outline: 3px solid rgba(16, 184, 215, 0.55);
+  outline-offset: 4px;
+}
+
+.buttonArrow {
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--shappy-pink);
+  transition: transform 0.25s ease;
+}
+
+.browseButton:hover .buttonArrow {
+  transform: translateX(3px);
+}
+
+.buttonArrow svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.brandPromise {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.48rem;
+  margin-top: 0.45rem;
+  color: #7b8795;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.promiseHeart {
+  color: var(--shappy-pink);
+  font-size: 0.75rem;
+}
+
+.brandDecoration {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.brandDecorationOne {
+  top: 13%;
+  left: 8%;
+  color: var(--shappy-orange);
+  font-size: 1.5rem;
+  animation: sparkleFloat 5s ease-in-out infinite;
+}
+
+.brandDecorationTwo {
+  right: 8%;
+  bottom: 15%;
+  color: var(--shappy-pink-light);
+  font-size: 2.3rem;
+  animation: sparkleFloat 6s ease-in-out infinite reverse;
+}
+
+/* ============================================================
+   CATALOGUE
+   ============================================================ */
+
+.catalogue {
+  width: 100%;
+  padding: 0.75rem var(--page-pad) 0;
+  scroll-margin-top: 1.5rem;
+}
+
+/* ---------- Search ---------- */
+
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 0.65rem 0 1rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchContainer:focus-within {
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 4px rgba(255, 106, 0, 0.12);
+}
+
+.searchIcon {
+  flex: 0 0 auto;
+  width: 1.2rem;
+  height: 1.2rem;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.searchIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.searchContainer input {
+  width: 100%;
+  min-width: 0;
+  height: 2.9rem;
+  padding: 0 0.8rem;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.searchContainer input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.clearSearch {
+  flex: 0 0 auto;
+  width: 1.65rem;
+  height: 1.65rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.clearSearch:hover {
+  background: var(--border-default);
+  color: var(--text-main);
+}
+
+.searchSpinner {
+  flex: 0 0 auto;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--border-default);
+  border-top-color: var(--accent-orange);
+  border-radius: 50%;
+  animation: searchSpin 0.7s linear infinite;
+}
+
+@keyframes searchSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Category chips ---------- */
+
+.categoryScroller {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  margin: 0.85rem 0 1.35rem;
+  padding: 0.1rem 0 0.65rem;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.categoryScroller::-webkit-scrollbar {
+  display: none;
+}
+
+.categoryChip {
+  flex: 0 0 auto;
+  min-height: 2.1rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.categoryChip:hover {
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
+}
+
+.categoryChip:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.activeCategory,
+.activeCategory:hover {
+  border-color: var(--accent-orange);
+  background: var(--accent-orange);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -6px rgba(255, 106, 0, 0.6);
+}
+
+/* ---------- Feedback banner ---------- */
+
+.feedback {
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-md);
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  animation: feedbackIn 0.25s ease-out;
+}
+
+@keyframes feedbackIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Grid ---------- */
+
+.productGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+/* ---------- Product card (horizontal, image-left) ---------- */
+
+.productCard {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(6.25rem, 32%) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-xs);
+  transition: all 0.5s ease;
+}
+
+.productCard:hover {
+  box-shadow: var(--shadow-brand);
+  transform: translateY(-2px);
+}
+
+.productImageLink {
+  min-width: 0;
+  height: 100%;
+  min-height: 8.5rem;
+  overflow: hidden;
+  display: block;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  text-decoration: none;
+}
+
+.productImage {
+  width: 100%;
+  height: 100%;
+  min-height: 8.5rem;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.productImageLink:hover .productImage {
+  transform: scale(1.04);
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  min-height: 8.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: var(--text-muted);
+}
+
+.imagePlaceholder span {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.imagePlaceholder small {
+  font-size: 0.68rem;
+}
+
+.productInfo {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.productTop {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.productCategory {
+  max-width: 100%;
+  overflow: hidden;
+  margin-bottom: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.productName {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--accent-orange);
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.productName:hover {
+  color: var(--accent-orange);
+}
+
+.productDescription {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 0.3rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.productSizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.sizeList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.sizeChip {
+  padding: 0.15rem 0.4rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.productPrice {
+  margin-top: 0.55rem;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Actions row ---------- */
+
+.productActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+/* ---------- Stock badge ---------- */
+
+.stockStatus {
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.stockDot {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.inStock {
+  color: var(--success-text);
+  background: var(--success-bg);
+}
+
+.outOfStock {
+  color: var(--danger-text);
+  background: var(--danger-bg, rgba(220, 38, 38, 0.08));
+}
+
+/* ---------- Add-to-cart button ---------- */
+
+.addButton {
+  flex: 0 0 auto;
+  min-height: 2rem;
+  padding: 0.4rem 0.7rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent-orange);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.addButton:hover:not(:disabled) {
+  background: var(--accent-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(255, 106, 0, 0.6);
+}
+
+.addButton:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.addButton:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.addButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.addedButton,
+.addedButton:hover:not(:disabled) {
+  background: var(--success-bg);
+  color: var(--success-text);
+  transform: none;
+  box-shadow: none;
+}
+
+.addedButton:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* ---------- Skeleton ---------- */
+
+.productSkeleton {
+  display: grid;
+  grid-template-columns: minmax(6.25rem, 32%) minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.skeletonImage {
+  min-height: 8.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  animation: skeletonPulse 1.4s ease-in-out infinite alternate;
+}
+
+.skeletonContent {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.skeletonContent span {
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  animation: skeletonPulse 1.4s ease-in-out infinite alternate;
+}
+
+.skeletonContent span:nth-child(1) {
+  width: 40%;
+  height: 0.5rem;
+}
+
+.skeletonContent span:nth-child(2) {
+  width: 85%;
+}
+
+.skeletonContent span:nth-child(3) {
+  width: 60%;
+}
+
+.skeletonContent span:nth-child(4) {
+  width: 45%;
+  height: 0.9rem;
+}
+
+@keyframes skeletonPulse {
+  from {
+    opacity: 0.45;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Empty / error state ---------- */
+
+.stateCard {
+  padding: 2.25rem 1.25rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  text-align: center;
+}
+
+.stateCard h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stateCard p {
+  margin-top: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.stateCard button {
+  min-height: 2.4rem;
+  margin-top: 1rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--accent-orange);
+  color: #ffffff;
+  font-weight: 750;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.stateCard button:hover {
+  background: var(--accent-orange-hover);
+}
+
+/* ---------- Pagination ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.pagination button {
+  min-height: 2.3rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.pagination button:focus-visible {
+  outline: 2px solid var(--accent-orange);
+  outline-offset: 2px;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   TABLET: 2-COLUMN PRODUCT GRID + COMPACT HERO
+   ============================================================ */
+
+@media (min-width: 40rem) {
+  .productGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .productCard {
+    grid-template-columns: minmax(6.5rem, 30%) minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 0.65rem;
+  }
+
+  .productImageLink,
+  .productImage,
+  .imagePlaceholder,
+  .skeletonImage {
+    min-height: 9.5rem;
+  }
+
+  .addButton {
+    min-height: 2.2rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.74rem;
+  }
+
+  .stockStatus {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.68rem;
+  }
+
+  .productName {
+    font-size: 0.95rem;
+  }
+
+  .productPrice {
+    font-size: 1.1rem;
+  }
+}
+
+/* ---------- Tablet hero sizing ---------- */
+
+@media (min-width: 48.01rem) and (max-width: 64rem) {
+  .brandSection {
+    --hero-card-height: 16rem;
+  }
+
+  .brandPanel {
+    padding: 0.4rem 0.65rem;
+  }
+
+  .giftMarkWrap {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+
+  .shappyName {
+    font-size: 2.65rem;
+  }
+
+  .giftHubName {
+    font-size: 1.4rem;
+  }
+
+  .brandTagline {
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+  }
+
+  .brandDescription {
+    margin-top: 0.25rem;
+    font-size: 0.68rem;
+  }
+
+  .browseButton {
+    min-height: 2.25rem;
+    margin-top: 0.5rem;
+  }
+
+  .buttonArrow {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .brandPromise {
+    margin-top: 0.3rem;
+    font-size: 0.58rem;
+  }
+}
+
+/* ============================================================
+   DESKTOP: 3-COLUMN PRODUCT GRID
+   ============================================================ */
+
+@media (min-width: 64rem) {
+  .productGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .productCard {
+    grid-template-columns: minmax(7rem, 34%) minmax(0, 1fr);
+    padding: 0.7rem;
+  }
+
+  .productImageLink,
+  .productImage,
+  .imagePlaceholder,
+  .skeletonImage {
+    min-height: 10rem;
+  }
+}
+
+/* ============================================================
+   MOBILE: STACKED HERO
+   Both cards retain exactly the same height.
+   ============================================================ */
+
+@media (max-width: 48rem) {
+  .brandSection {
+    --hero-card-height: 17rem;
+
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    min-height: 0;
+    padding: 0.65rem;
+  }
+
+  .heroCarousel {
+    height: var(--hero-card-height);
+    min-height: 0;
+  }
+
+  .heroSlideShade {
+    background:
+      linear-gradient(90deg, rgba(14, 25, 44, 0.72) 0%, rgba(14, 25, 44, 0.35) 62%, rgba(14, 25, 44, 0.08) 100%),
+      linear-gradient(0deg, rgba(14, 25, 44, 0.42) 0%, transparent 55%);
+  }
+
+  .heroSlideContent {
+    left: 1.2rem;
+    bottom: 4.3rem;
+    width: min(88%, 27rem);
+  }
+
+  .slideHeading {
+    font-size: clamp(1.85rem, 7vw, 2.8rem);
+  }
+
+  .slideHeading span {
+    font-size: clamp(2rem, 8vw, 3rem);
+  }
+
+  .brandPanel {
+    height: var(--hero-card-height);
+    min-height: 0;
+    padding: 0.6rem 1rem;
+  }
+
+  .giftMarkWrap {
+    width: 2.8rem;
+    height: 2.8rem;
+  }
+
+  .shappyName {
+    font-size: clamp(2.6rem, 10vw, 3.2rem);
+  }
+
+  .giftHubName {
+    font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+  }
+
+  .brandTagline {
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .brandDescription {
+    max-width: 22rem;
+    margin-top: 0.25rem;
+    font-size: 0.7rem;
+  }
+
+  .browseButton {
+    min-height: 2.35rem;
+    margin-top: 0.5rem;
+  }
+
+  .buttonArrow {
+    width: 1.65rem;
+    height: 1.65rem;
+  }
+
+  .brandPromise {
+    margin-top: 0.35rem;
+    font-size: 0.6rem;
+  }
+
+  .floatingPetal,
+  .ambientSparkle {
+    opacity: 0.38;
+  }
+}
+
+/* ============================================================
+   SMALL PHONES
+   Both cards retain exactly the same height.
+   ============================================================ */
+
+@media (max-width: 30rem) {
+  .brandSection {
+    --hero-card-height: 17rem;
+
+    margin-top: 0.65rem;
+    margin-right: 0;
+    margin-left: 0;
+    width: 100%;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+    padding: 0.55rem;
+  }
+
+  .heroCarousel {
+    height: var(--hero-card-height);
+    min-height: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .heroSlideContent {
+    left: 1rem;
+    bottom: 4.2rem;
+    width: 88%;
+  }
+
+  .slideEyebrow {
+    margin-bottom: 0.7rem;
+    font-size: 0.6rem;
+  }
+
+  .slideHeading {
+    font-size: clamp(1.7rem, 8vw, 2.25rem);
+  }
+
+  .slideHeading span {
+    font-size: clamp(1.85rem, 8.7vw, 2.45rem);
+  }
+
+  .slideDescription {
+    max-width: 18rem;
+    font-size: 0.74rem;
+  }
+
+  .carouselFooter {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .carouselArrow {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .carouselDots {
+    gap: 0.32rem;
+  }
+
+  .brandPanel {
+    height: var(--hero-card-height);
+    min-height: 0;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .giftMarkWrap {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .shappyName {
+    font-size: 3rem;
+  }
+
+  .giftHubName {
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: 700;
+  }
+
+  .brandTagline {
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .brandDescription {
+    margin-top: 0.2rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .browseButton {
+    min-height: 2.2rem;
+    margin-top: 0.4rem;
+    font-size: 1rem;
+  }
+
+  .buttonArrow {
+    width: 1.55rem;
+    height: 1.55rem;
+  }
+
+  .brandPromise {
+    margin-top: 0.25rem;
+    font-size: 0.55rem;
+  }
+
+  .productCard {
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    gap: 0.65rem;
+    padding: 0.5rem;
+  }
+
+  .productImageLink,
+  .productImage,
+  .imagePlaceholder,
+  .skeletonImage {
+    min-height: 7.5rem;
+  }
+
+  .productDescription {
+    -webkit-line-clamp: 2;
+  }
+
+  .addButton {
+    min-height: 1.9rem;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.68rem;
+  }
+
+  .stockStatus {
+    padding: 0.22rem 0.5rem;
+    font-size: 0.62rem;
+  }
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingPetal,
+  .ambientSparkle,
+  .searchSpinner,
+  .skeletonImage,
+  .skeletonContent span,
+  .feedback {
+    animation: none;
+  }
+
+  .productCard,
+  .productImage,
+  .addButton,
+  .browseButton,
+  .carouselArrow,
+  .carouselDot {
+    transition: none;
+  }
+}
+
+
+/* ============================================================
+   PRODUCT CARD SCROLL REVEAL
+   Replays whenever a card leaves and re-enters the viewport.
+   ============================================================ */
+
+.productCard {
+  opacity: 0;
+  transform: translateY(1.5rem) scale(0.985);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease;
+  will-change: opacity, transform;
+}
+
+.productCard.revealVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.productCard.revealVisible:hover {
+  transform: translateY(-2px) scale(1);
+}
+
+/* Avoid hiding content or animating for users who request reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .productCard,
+  .productCard.revealVisible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
