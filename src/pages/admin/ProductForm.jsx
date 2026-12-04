@@ -360,7 +360,9 @@ function ProductForm() {
 
   // STEP NAVIGATION
 
-  const handleContinue = () => {
+  const handleContinue = (e) => {
+    e?.preventDefault();
+
     if (!validateProductInformation()) return;
 
     setServerError('');
@@ -376,6 +378,11 @@ function ProductForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (step !== 2) {
+      handleContinue();
+      return;
+    }
 
     const informationErrors = getProductInformationErrors();
     const pricingErrors = getPricingErrors();
@@ -977,6 +984,7 @@ function ProductForm() {
 
           {step === 1 ? (
             <button
+              key="continue-step-1"
               type="button"
               className={styles.submitButton}
               onClick={handleContinue}
@@ -987,6 +995,7 @@ function ProductForm() {
             </button>
           ) : (
             <button
+              key="submit-step-2"
               type="submit"
               className={styles.submitButton}
               disabled={isSaving}
