@@ -44,6 +44,7 @@ function ProductForm() {
 
   const cameraInputRef = useRef(null);
   const galleryInputRef = useRef(null);
+  const canSubmitStep2Ref = useRef(false);
 
   const [form, setForm] = useState(initialForm);
   const [step, setStep] = useState(1);
@@ -71,6 +72,34 @@ function ProductForm() {
     queryFn: () => adminProductApi.getProduct(id),
     enabled: isEditing,
   });
+
+  // RESET STEP WHEN PRODUCT ROUTE CHANGES
+
+  useEffect(() => {
+    canSubmitStep2Ref.current = false;
+    setStep(1);
+    setErrors({});
+    setServerError('');
+    setSuccessMessage('');
+  }, [id]);
+
+  // PREVENT ACCIDENTAL DOUBLE-CLICK OR SAME-TICK SUBMIT ON STEP 2 ENTRY
+
+  useEffect(() => {
+    if (step !== 2) {
+      canSubmitStep2Ref.current = false;
+      return undefined;
+    }
+
+    const timer = setTimeout(() => {
+      canSubmitStep2Ref.current = true;
+    }, 250);
+
+    return () => {
+      clearTimeout(timer);
+      canSubmitStep2Ref.current = false;
+    };
+  }, [step]);
 
   // LOAD EXISTING PRODUCT
 
@@ -365,11 +394,13 @@ function ProductForm() {
 
     if (!validateProductInformation()) return;
 
+    canSubmitStep2Ref.current = false;
     setServerError('');
     setStep(2);
   };
 
   const handleBack = () => {
+    canSubmitStep2Ref.current = false;
     setServerError('');
     setStep(1);
   };
@@ -381,6 +412,10 @@ function ProductForm() {
 
     if (step !== 2) {
       handleContinue();
+      return;
+    }
+
+    if (!canSubmitStep2Ref.current) {
       return;
     }
 
@@ -658,6 +693,12 @@ function ProductForm() {
                         setCategoryName(e.target.value);
                         setCategoryError('');
                       }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleCreateCategory(e);
+                        }
+                      }}
                       placeholder="e.g. Footwear"
                       maxLength={100}
                     />
@@ -674,6 +715,12 @@ function ProductForm() {
                       onChange={(e) => {
                         setCategorySlug(e.target.value);
                         setCategoryError('');
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          handleCreateCategory(e);
+                        }
                       }}
                       placeholder="e.g. footwear"
                       maxLength={120}
