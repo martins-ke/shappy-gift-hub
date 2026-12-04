@@ -205,8 +205,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(14, 25, 44, 0.84) 0%, rgba(14, 25, 44, 0.60) 34%, rgba(14, 25, 44, 0.12) 75%, rgba(14, 25, 44, 0.06) 100%),
-    linear-gradient(0deg, rgba(14, 25, 44, 0.35) 0%, transparent 42%);
+      linear-gradient(90deg, rgba(107, 179, 224, 0.699) 0%, rgba(235, 142, 237, 0.872) 62%, rgba(116, 234, 191, 0.416) 100%),
+      linear-gradient(0deg, rgba(216, 207, 164, 0.267) 0%, transparent 35%);
 }
 
 .heroSlideContent {
@@ -1281,12 +1281,6 @@
   .heroCarousel {
     height: var(--hero-card-height);
     min-height: 0;
-  }
-
-  .heroSlideShade {
-    background:
-      linear-gradient(90deg, rgba(14, 25, 44, 0.72) 0%, rgba(14, 25, 44, 0.35) 62%, rgba(14, 25, 44, 0.08) 100%),
-      linear-gradient(0deg, rgba(14, 25, 44, 0.42) 0%, transparent 55%);
   }
 
   .heroSlideContent {

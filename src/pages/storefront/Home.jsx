@@ -333,7 +333,7 @@ function ProductCard({ product, isInCart, onAddToCart, revealDelay = 0 }) {
             }`}
           >
             <span className={styles.stockDot} />
-            {isOutOfStock ? 'Out of stock' : 'In stock'}
+            {isOutOfStock ? 'Out of stock' : `${product.stockQuantity} In stock`}
           </span>
 
           <button

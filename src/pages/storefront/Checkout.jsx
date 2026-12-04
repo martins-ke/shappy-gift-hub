@@ -1,3 +1,4 @@
+
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { cartStore } from '../../store/cartStore';
@@ -60,6 +61,7 @@ export default function Checkout() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState('CASH_ON_DELIVERY');
 
   const subtotal = useMemo(
     () =>
@@ -122,8 +124,8 @@ export default function Checkout() {
 
     if (!name) {
       nextErrors.customerName = 'Enter your full name.';
-    } else if (name.length < 2 || name.length > 120) {
-      nextErrors.customerName = 'Name must be between 2 and 120 characters.';
+    } else if (name.length < 3 || name.length > 120) {
+      nextErrors.customerName = 'Name must be between 3 and 120 characters.';
     }
 
     if (!phone) {
@@ -241,7 +243,7 @@ export default function Checkout() {
       customerPhone: normalizeKenyanPhone(form.customerPhone),
       deliveryAddress: form.deliveryAddress.trim(),
       consentAccepted: true,
-      paymentMethod: 'CASH_ON_DELIVERY',
+      paymentMethod,
       items: cartItems.map((item) => ({
         productId: Number(item.productId),
         quantity: Number(item.quantity),
@@ -258,12 +260,11 @@ export default function Checkout() {
         );
       }
 
-      cartStore.clear();
       setCartItems([]);
 
       navigate(
         `/orders/confirmation/${encodeURIComponent(order.orderNumber)}`,
-        { state: { order } }
+        { state: { order, paymentMethod } }
       );
     } catch (error) {
       const status = error?.response?.status;
@@ -444,13 +445,72 @@ export default function Checkout() {
                 </div>
               </div>
 
-              <div className={styles.paymentOption}>
-                <div className={styles.paymentIcon}>₭</div>
-                <div>
-                  <strong>Cash on Delivery</strong>
-                  <p>Pay when your order is delivered.</p>
-                </div>
-                <span className={styles.selectedIndicator}>Selected</span>
+              <div
+                className={styles.paymentMethods}
+                role="radiogroup"
+                aria-label="Choose a payment method"
+              >
+                <label
+                  className={`${styles.paymentOption} ${
+                    paymentMethod === 'MPESA_STK_PUSH'
+                      ? styles.paymentOptionSelected
+                      : ''
+                  }`}
+                >
+                  <div className={styles.paymentOptionHead}>
+                    <div className={styles.paymentOptionHeadLeft}>
+                      <span className={`${styles.paymentIcon} ${styles.codIcon}`}>
+                        M
+                      </span>
+                      <strong>MPESA</strong>
+                    </div>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="MPESA_STK_PUSH"
+                      checked={paymentMethod === 'MPESA_STK_PUSH'}
+                      onChange={() => {
+                        setPaymentMethod('MPESA_STK_PUSH');
+                        setServerError('');
+                      }}
+                    />
+                  </div>
+                  <span className={styles.paymentOptionContent}>
+                    <span>You will be prompted to enter your MPESA pin and confirm payment.</span>
+                  </span>
+
+                </label>
+
+                <label
+                  className={`${styles.paymentOption} ${
+                    paymentMethod === 'CASH_ON_DELIVERY'
+                      ? styles.paymentOptionSelected
+                      : ''
+                  }`}
+                >
+                  <div className={styles.paymentOptionHead}>
+                    <div className={styles.paymentOptionHeadLeft}>
+                      <span className={`${styles.paymentIcon} ${styles.codIcon}`}>
+                        COD
+                      </span>
+                      <strong>Cash on Delivery</strong>
+                    </div>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      value="CASH_ON_DELIVERY"
+                      checked={paymentMethod === 'CASH_ON_DELIVERY'}
+                      onChange={() => {
+                        setPaymentMethod('CASH_ON_DELIVERY');
+                        setServerError('');
+                      }}
+                    />
+                  </div>
+                  <span className={styles.paymentOptionContent}>
+                    <span>Pay when your order is delivered.</span>
+                  </span>
+
+                </label>
               </div>
 
               {/* PRIVACY CONSENT */}
@@ -538,11 +598,17 @@ export default function Checkout() {
                 className={styles.submitButton}
                 disabled={submitting}
               >
-                {submitting ? 'Placing your order...' : 'Place order'}
+                {submitting
+                  ? 'Processing your order...'
+                  : paymentMethod === 'MPESA_STK_PUSH'
+                    ? 'Place order & pay with M-Pesa'
+                    : 'Place order'}
               </button>
 
               <p className={styles.secureNote}>
-                Your order details are securely submitted for processing.
+                {paymentMethod === 'MPESA_STK_PUSH'
+                  ? 'An M-Pesa payment prompt will be sent to the phone number provided.'
+                  : 'Your order details are securely submitted. Payment is collected on delivery.'}
               </p>
             </aside>
           </div>
